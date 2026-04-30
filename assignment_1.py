@@ -1,9 +1,6 @@
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
-from scipy.optimize import curve_fit, OptimizeWarning
-import warnings
-
 def solve_assignment():
     ROLL_NUMBER = 102303497
     DATA_PATH = r"C:\Users\SARTHAK GABA\Manager\Thapar\3rd year\evensem (6th sem)\predictive stats\datasets\India Air Quality Data\data.csv"
@@ -33,30 +30,14 @@ def solve_assignment():
     def target_pdf(z_val, c, lam, mu):
         return c * np.exp(-lam * (z_val - mu)**2)
 
-    hist_counts, bin_edges = np.histogram(z, bins=100, density=True)
-    bin_centers = (bin_edges[:-1] + bin_edges[1:]) / 2
+    mu_opt = np.mean(z)
+    sigma = np.std(z)
+    
+    if sigma == 0:
+        sigma = 1.0
 
-    mu_guess = np.mean(z)
-    sigma_guess = np.std(z)
-
-    if sigma_guess == 0:
-        sigma_guess = 1.0
-
-    lam_guess = 1.0 / (2 * sigma_guess**2)
-    c_guess = np.max(hist_counts) if len(hist_counts) > 0 else 1.0
-
-    p0 = [c_guess, lam_guess, mu_guess]
-
-    print("Fitting probability density function...")
-
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore", OptimizeWarning)
-        try:
-            params, _ = curve_fit(target_pdf, bin_centers, hist_counts, p0=p0, maxfev=10000)
-            c_opt, lam_opt, mu_opt = params
-        except Exception as e:
-            print(f"Optimization failed: {e}")
-            return
+    lam_opt = 1.0 / (2 * sigma**2)
+    c_opt = 1.0 / (sigma * np.sqrt(2 * np.pi))
 
     print("-" * 30)
     print("Learned Parameters:")
@@ -72,7 +53,7 @@ def solve_assignment():
     z_range = z_max - z_min
     z_plot = np.linspace(z_min - 0.1*z_range, z_max + 0.1*z_range, 1000)
 
-    p_plot = target_pdf(z_plot, *params)
+    p_plot = target_pdf(z_plot, c_opt, lam_opt, mu_opt)
     plt.plot(z_plot, p_plot, 'r-', linewidth=2, label=f'Fitted PDF')
 
     plt.xlabel('Transformed Variable (z)')

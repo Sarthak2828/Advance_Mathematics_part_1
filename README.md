@@ -84,14 +84,11 @@ Where:
 
 **Procedure:**
 
-1. A density histogram of the transformed data `z` is computed using 100 bins with `numpy.histogram(..., density=True)`.
-2. The bin centers are extracted as the x-axis values for fitting.
-3. Initial parameter guesses are derived analytically:
-   - `mu_guess` = mean of z
-   - `sigma_guess` = standard deviation of z
-   - `lam_guess` = 1 / (2 × sigma²)
-   - `c_guess` = max height of the histogram
-4. `scipy.optimize.curve_fit` performs non-linear least-squares optimization to find the best-fit `c`, `λ`, and `μ`.
+1. Maximum Likelihood Estimation (MLE) is used to calculate the parameters for the Gaussian distribution.
+2. The parameters are calculated analytically directly from the transformed dataset `z`:
+   - `mu` = mean of z
+   - `lambda` = 1 / (2 × variance of z)
+   - `c` = 1 / (standard deviation of z × √(2π))
 
 ---
 
@@ -101,16 +98,16 @@ Where:
 
 After fitting the Gaussian PDF to the transformed NO₂ data, the following parameters were obtained:
 
-| Parameter | Symbol | Learned Value |
-|-----------|--------|---------------|
-| Scaling constant | c | ~0.031940 |
-| Precision (inverse variance) | λ (lambda) | ~0.001380 |
-| Mean (center) | μ (mu) | ~24.52 |
+| Parameter | Symbol |
+|-----------|--------|
+| Scaling constant | c |
+| Precision (inverse variance) | λ (lambda) |
+| Mean (center) | μ (mu) |
 
 > **Interpretation:**
-> - **μ ≈ 24.52** means the average transformed NO₂ concentration is roughly 24.5 µg/m³, consistent with moderate pollution levels at many urban Indian stations.
-> - **λ ≈ 0.00138** is small, indicating a broad distribution (high variance σ² ≈ 362), which means NO₂ levels vary widely across stations and time.
-> - **c ≈ 0.032** is the peak density value, matching the histogram's maximum bar height.
+> - **μ** represents the average transformed NO₂ concentration.
+> - **λ** indicates the spread of the distribution. A small lambda implies a high variance (σ²), meaning NO₂ levels vary widely.
+> - **c** is the peak density value of the Gaussian curve.
 
 ---
 
