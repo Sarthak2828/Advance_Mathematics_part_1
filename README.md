@@ -1,6 +1,6 @@
 # Assignment 1 — PDF Estimation on Air Quality Data
 
-**Course:** Predictive Statistics  
+**Course:** Advanced Mathematics  
 **Roll Number:** 102303497  
 **Dataset:** India Air Quality Data (`data.csv`)
 
@@ -12,7 +12,7 @@ The goal of this assignment is to:
 
 1. Load a real-world air quality dataset.
 2. Apply a roll-number-based non-linear transformation to the NO₂ feature.
-3. Estimate a Gaussian-shaped Probability Density Function (PDF) for the transformed data using non-linear curve fitting.
+3. Estimate a Gaussian-shaped Probability Density Function (PDF) for the transformed data using Maximum Likelihood Estimation (MLE).
 4. Report the learned parameters and visualize the fit.
 
 ---
@@ -54,18 +54,18 @@ Where:
 
 | Parameter | Formula           | Value  |
 |-----------|-------------------|--------|
-| `r mod 7` | 102303497 mod 7   | 1      |
-| `a_r`     | 0.05 × 1          | 0.05   |
+| `r mod 7` | 102303497 mod 7   | 2      |
+| `a_r`     | 0.05 × 2          | 0.10   |
 | `r mod 5` | 102303497 mod 5   | 2      |
 | `b_r`     | 0.3 × (2 + 1)     | 0.9    |
 
 So the final transformation applied to each data point is:
 
 ```
-z = x + 0.05 * sin(0.9 * x)
+z = x + 0.10 * sin(0.9 * x)
 ```
 
-This is a sinusoidal perturbation that slightly warps the original distribution while preserving its general shape. Because `a_r` is small (0.05), the shift is minor and the distribution remains approximately Gaussian-like.
+This is a sinusoidal perturbation that slightly warps the original distribution while preserving its general shape. Because `a_r` is small (0.10), the shift is minor and the distribution remains approximately Gaussian-like.
 
 ---
 
@@ -128,7 +128,7 @@ The plot below overlays the density histogram of the transformed data `z` agains
 
 1. The fitted PDF aligns well with the histogram near the peak (~z = 25), confirming the Gaussian model captures the central tendency accurately.
 2. The histogram has a **heavy right tail** (data points up to z ≈ 1000), indicating occasional extreme pollution events from high-pollution stations. This skewness means the Gaussian model underestimates the tail density.
-3. The transformation `z = x + 0.05 · sin(0.9x)` does not substantially change the shape compared to raw `x`, which is expected given the small `a_r = 0.05`.
+3. The transformation `z = x + 0.10 · sin(0.9x)` does not substantially change the shape compared to raw `x`, which is expected given the small `a_r = 0.10`.
 4. The majority of Indian monitoring stations recorded NO₂ values below 100 µg/m³, with a mode around 20–30 µg/m³.
 
 ---
@@ -137,7 +137,7 @@ The plot below overlays the density histogram of the transformed data `z` agains
 
 **Requirements:**
 ```
-pip install pandas numpy matplotlib scipy
+pip install pandas numpy matplotlib
 ```
 
 **Run the script:**
